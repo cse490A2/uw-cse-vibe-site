@@ -16,12 +16,14 @@ export const PUBLISHED_REPO = "https://github.com/cse490A2/cse490-published";
 export const PUBLISHED_RAW = "https://raw.githubusercontent.com/cse490A2/cse490-published/main";
 export const PUBLISHED_PAGES = "https://cse490a2.github.io/cse490-published";
 
-export type ProjectPage = "handout" | "setup" | "submission";
+export type ProjectPage = "handout" | "setup" | "submission" | "rubric";
 
 export const PAGE_FILE: Record<ProjectPage, string> = {
   handout: "README.md",
   setup: "SETUP.md",
   submission: "SUBMISSION.md",
+  // the rubric is the Rubric section of the handout, shown on its own page
+  rubric: "README.md",
 };
 
 export interface PublishedProject {
@@ -34,8 +36,9 @@ export interface PublishedProject {
 // their pages show as not found. Remove an id here to release it.
 export const HIDDEN_PROJECTS = new Set<string>();
 
-// Rubrics are not in the published export; each one links straight to its
-// doc on the course drive or its Canvas assignment. Add an id here to show a Rubric link on that project.
+// A project whose handout ends with a Rubric section shows it on its own
+// page (src/lib/rubric.ts). The others link straight to a doc on the course
+// drive or the Canvas assignment. Add an id here to show a Rubric link on that project.
 export const RUBRICS: Record<string, string> = {
   P06: "https://docs.google.com/document/d/1jRZCLaAx5NPmMFLovHtzYFjH_vp9KcIG-kSvHdlhyAQ/edit?tab=t.0",
   P07: "https://canvas.uw.edu/courses/1916846/assignments/11896582",

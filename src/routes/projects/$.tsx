@@ -7,6 +7,8 @@ import { PageGuide } from "@/components/PageGuide";
 import { StepPager, StepSidebar, pager } from "@/components/StepNav";
 import { plainTitle, splitSections } from "@/lib/sections";
 import { ProjectMarkdown, hasPlatformCommands } from "@/components/ProjectMarkdown";
+import { Rubric } from "@/components/Rubric";
+import { parseRubric, splitRubric } from "@/lib/rubric";
 import {
   PLATFORMS,
   detectPlatform,
@@ -31,7 +33,7 @@ import {
 import { CourseLayout, NewTab } from "@/components/course-shell";
 import { PROXY_PROJECTS, VpnNotice } from "@/components/vpn-notice";
 
-// /projects/P02, /projects/P02/setup, /projects/P02/submission
+// /projects/P02, /projects/P02/setup, /projects/P02/submission, /projects/P10/rubric
 // One route for every project: the splat is "<id>" or "<id>/<page>".
 
 function parseSplat(splat: string | undefined): { id: string; page: ProjectPage } {
@@ -57,6 +59,7 @@ const LABEL: Record<ProjectPage, string> = {
   handout: "Handout",
   setup: "Setup",
   submission: "Submission",
+  rubric: "Rubric",
 };
 
 function ProjectView() {
@@ -85,9 +88,22 @@ function ProjectView() {
   const meta = projects.data?.find((p) => p.id === id);
   const title = handout.data ? projectTitle(handout.data, id) : id;
 
+  // A handout that ends with a Rubric section: the section is its own page,
+  // and the handout page stops before it.
+  const cut = useMemo(() => splitRubric(stripFrontMatter(doc.data ?? "")), [doc.data]);
+  const rubric = useMemo(
+    () => parseRubric(splitRubric(stripFrontMatter(handout.data ?? "")).rubric),
+    [handout.data],
+  );
+  const text = page === "handout" && rubric ? cut.body : stripFrontMatter(doc.data ?? "");
+  const pages: ProjectPage[] = [
+    ...(meta?.pages ?? ["handout"]),
+    ...(rubric ? ["rubric" as const] : []),
+  ];
+
   // One computer's view of a document that repeats its steps per computer,
   // and the headings of that view. The choice is remembered across pages.
-  const split = useMemo(() => splitPlatforms(stripFrontMatter(doc.data ?? "")), [doc.data]);
+  const split = useMemo(() => splitPlatforms(text), [text]);
   const [chosen, setChosen] = useState<Platform | undefined>(undefined);
   useEffect(() => {
     setChosen(loadPlatform() ?? detectPlatform());
@@ -103,9 +119,8 @@ function ProjectView() {
     savePlatform(p);
   };
   const shown = useMemo(
-    () =>
-      split.platforms.length ? forPlatform(split, platform) : stripFrontMatter(doc.data ?? ""),
-    [split, platform, doc.data],
+    () => (split.platforms.length ? forPlatform(split, platform) : text),
+    [split, platform, text],
   );
   const toc = useMemo(() => headings(shown), [shown]);
 
@@ -187,7 +202,7 @@ function ProjectView() {
             aria-label="Project pages"
             className="mt-8 flex flex-wrap gap-2 border-b-4 border-ink pb-4"
           >
-            {(meta?.pages ?? ["handout"]).map((p) => (
+            {pages.map((p) => (
               <Link
                 key={p}
                 to="/projects/$"
@@ -209,7 +224,7 @@ function ProjectView() {
                 <Download className="h-3.5 w-3.5" /> Starter files
               </a>
             )}
-            {RUBRICS[id] && (
+            {RUBRICS[id] && !rubric && (
               <a
                 href={RUBRICS[id]}
                 target="_blank"
@@ -224,7 +239,7 @@ function ProjectView() {
 
           {PROXY_PROJECTS.has(id) && <VpnNotice className="mt-8" />}
 
-          {doc.data && (
+          {doc.data && page !== "rubric" && (
             <PageGuide
               platforms={offered}
               platform={platform}
@@ -271,7 +286,11 @@ function ProjectView() {
                   {sections[stepIndex]?.group}
                 </p>
               )}
-              {doc.data && (
+              {doc.data && page === "rubric" && rubric && <Rubric rubric={rubric} />}
+              {doc.data && page === "rubric" && !rubric && (
+                <p className="font-medium">This project's handout has no rubric section.</p>
+              )}
+              {doc.data && page !== "rubric" && (
                 <ProjectMarkdown
                   id={id}
                   platform={labelled ? platform : undefined}
