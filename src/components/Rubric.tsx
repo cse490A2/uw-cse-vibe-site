@@ -3,7 +3,7 @@ import { Check } from "lucide-react";
 import type { Rubric as RubricData } from "@/lib/rubric";
 
 /** A project's rubric: one card per criterion, its points beside its name,
- *  the graded sentence, then what a grader looks for. */
+ *  then what a grader looks for, one line each. */
 export function Rubric({ rubric }: { rubric: RubricData }) {
   return (
     <section aria-label="Rubric">
@@ -21,17 +21,14 @@ export function Rubric({ rubric }: { rubric: RubricData }) {
               </p>
             </div>
             <div className="px-4 py-4">
-              <p className="font-medium leading-relaxed">{r.lead}</p>
-              {r.parts.length > 0 && (
-                <ul className="mt-3 space-y-2">
-                  {r.parts.map((p) => (
-                    <li key={p} className="flex gap-2.5 leading-relaxed text-muted-foreground">
-                      <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ul className="space-y-2">
+                {r.parts.map((p) => (
+                  <li key={p} className="flex gap-2.5 leading-relaxed">
+                    <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </li>
         ))}

@@ -5,8 +5,6 @@
 export interface RubricRow {
   name: string;
   points: number;
-  /** the sentence the row is graded on */
-  lead: string;
   /** what a grader looks for, one sentence each */
   parts: string[];
 }
@@ -64,8 +62,7 @@ export function parseRubric(section: string): Rubric | undefined {
       stated = points;
       continue;
     }
-    const [lead = "", ...parts] = sentences(cells.slice(2).join(" "));
-    rows.push({ name, points, lead, parts });
+    rows.push({ name, points, parts: sentences(cells.slice(2).join(" ")) });
     total += points;
   }
   if (!rows.length) return undefined;
