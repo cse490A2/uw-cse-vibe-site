@@ -27,6 +27,7 @@ export default defineConfig({
           { path: `/projects/${id}` },
           { path: `/projects/${id}/setup` },
           { path: `/projects/${id}/submission` },
+          { path: `/projects/${id}/rubric` },
         ]),
     ],
     prerender: { enabled: true, crawlLinks: true, autoStaticPathsDiscovery: false },
