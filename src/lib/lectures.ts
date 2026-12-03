@@ -73,6 +73,14 @@ export const LECTURES: Lecture[] = [
     slides:
       "https://docs.google.com/presentation/d/1m1NY0CURKyNlRfePIflkeXrpmjXu0Q3UOooiV0kP1Xg/edit?slide=id.F08s01#slide=id.F08s01",
   },
+  {
+    id: "L09",
+    title: "Evals and Hill Climbing",
+    summary:
+      "How to know whether an agent is any good: an eval is fixed tasks, a grader, and a number. Where the tasks come from, which grader fits which question, and how to hill climb the score one change at a time while keeping tests the loop never sees.",
+    slides:
+      "https://docs.google.com/presentation/d/1YX5PmcAC--B9xRNyDqFh04Ntc2J-eNbmp6tbJlnzx8Y/edit?slide=id.F09s01#slide=id.F09s01",
+  },
 ];
 
 export function lecture(id: string): Lecture | undefined {
