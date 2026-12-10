@@ -81,6 +81,14 @@ export const LECTURES: Lecture[] = [
     slides:
       "https://docs.google.com/presentation/d/1YX5PmcAC--B9xRNyDqFh04Ntc2J-eNbmp6tbJlnzx8Y/edit?slide=id.F09s01#slide=id.F09s01",
   },
+  {
+    id: "L10",
+    title: "What Comes Next",
+    summary:
+      "Most of what this course covered is less than a year old, so what will building software look like in December 2027? The class places its own bets, compares them with forecasters' predictions on task length, cost, and how much engineering AI takes over, and weighs which futures are exciting and which are worrying.",
+    slides:
+      "https://docs.google.com/presentation/d/1UJWtVDnzNjOTBcMT7c4yP2zWgoMNl9MkV3C_2trEyOM/edit?slide=id.F10s01#slide=id.F10s01",
+  },
 ];
 
 export function lecture(id: string): Lecture | undefined {
