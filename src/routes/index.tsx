@@ -39,7 +39,7 @@ const SCHEDULE = [
   { week: "07", lecture: "Multi-Agent Orchestration", project: "Cast an agent crew" },
   { week: "08", lecture: "Decision Models and Routing", project: "Local models running on your laptop" },
   { week: "09", lecture: "Evals and Hill Climbing", project: "None" },
-  { week: "10", lecture: "Deploy Behind CI", project: "Build your own custom agent" },
+  { week: "10", lecture: "What Comes Next", project: "Build your own custom agent" },
 ];
 
 function Index() {
