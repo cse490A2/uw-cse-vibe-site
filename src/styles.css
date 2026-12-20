@@ -171,3 +171,24 @@ kbd,
 .font-mono {
   font-variant-ligatures: none;
 }
+
+/* The home page's reel of winner thumbnails: two copies of the row slide
+   left by one copy's width, so the loop has no seam. It stops under the
+   pointer or keyboard focus, and does not move for reduced motion. */
+@keyframes reel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.reel-track {
+  animation: reel 50s linear infinite;
+}
+.reel:hover .reel-track,
+.reel:focus-within .reel-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-track {
+    animation: none;
+  }
+}

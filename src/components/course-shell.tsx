@@ -28,6 +28,7 @@ export function CourseHeader() {
   const isStaff = onHome && hash === "team";
   const isLectures = pathname === "/lectures";
   const isProjects = pathname.startsWith("/projects");
+  const isWinners = pathname === "/winners";
 
   return (
     <header className="border-b-2 border-ink bg-paper">
@@ -41,10 +42,11 @@ export function CourseHeader() {
           <a href="https://canvas.uw.edu/courses/1916846" target="_blank" rel="noreferrer" className={navLink}>Canvas<NewTab arrow={false} /></a>
           <a href="https://edstem.org/us/courses/107539/discussion" target="_blank" rel="noreferrer" className={navLink}>Ed<NewTab arrow={false} /></a>
           <Link
-            to="/projects"
+            to="/winners"
+            aria-current={isWinners ? "page" : undefined}
             className="border-2 border-ink bg-gold px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
           >
-            Project 10 is live
+            Final project winners
           </Link>
         </nav>
       </div>

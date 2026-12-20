@@ -20,7 +20,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
     pages: [
-      { path: "/" }, { path: "/lectures" }, { path: "/projects" },
+      { path: "/" }, { path: "/lectures" }, { path: "/projects" }, { path: "/winners" },
       ...Array.from({ length: 10 }, (_, i) => `P${String(i + 1).padStart(2, "0")}`)
         .filter((id) => !HIDDEN_PROJECTS.has(id))
         .flatMap((id) => [

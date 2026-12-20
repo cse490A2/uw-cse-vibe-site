@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LecturesRouteImport } from './routes/lectures'
+import { Route as WinnersRouteImport } from './routes/winners'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsSplatRouteImport } from './routes/projects/$'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const LecturesRoute = LecturesRouteImport.update({
   id: '/lectures',
   path: '/lectures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WinnersRoute = WinnersRouteImport.update({
+  id: '/winners',
+  path: '/winners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
@@ -38,12 +44,14 @@ const ProjectsSplatRoute = ProjectsSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/lectures': typeof LecturesRoute
+  '/winners': typeof WinnersRoute
   '/projects/$': typeof ProjectsSplatRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/lectures': typeof LecturesRoute
+  '/winners': typeof WinnersRoute
   '/projects/$': typeof ProjectsSplatRoute
   '/projects': typeof ProjectsIndexRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/lectures': typeof LecturesRoute
+  '/winners': typeof WinnersRoute
   '/projects/$': typeof ProjectsSplatRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/lectures' | '/projects/$' | '/projects/'
+  fullPaths: '/' | '/lectures' | '/winners' | '/projects/$' | '/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/lectures' | '/projects/$' | '/projects'
-  id: '__root__' | '/' | '/lectures' | '/projects/$' | '/projects/'
+  to: '/' | '/lectures' | '/winners' | '/projects/$' | '/projects'
+  id: '__root__' | '/' | '/lectures' | '/winners' | '/projects/$' | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LecturesRoute: typeof LecturesRoute
+  WinnersRoute: typeof WinnersRoute
   ProjectsSplatRoute: typeof ProjectsSplatRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/lectures'
       fullPath: '/lectures'
       preLoaderRoute: typeof LecturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/winners': {
+      id: '/winners'
+      path: '/winners'
+      fullPath: '/winners'
+      preLoaderRoute: typeof WinnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LecturesRoute: LecturesRoute,
+  WinnersRoute: WinnersRoute,
   ProjectsSplatRoute: ProjectsSplatRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
