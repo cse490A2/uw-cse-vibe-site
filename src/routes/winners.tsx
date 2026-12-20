@@ -64,6 +64,7 @@ function WinnerCard({ w }: { w: Winner }) {
       <div className="p-5">
         <h2 className="font-display text-2xl font-bold uppercase tracking-tight">{w.project}</h2>
         <p className="mt-1 font-mono text-sm text-muted-foreground">{w.student}</p>
+        <p className="mt-3 text-base font-medium leading-snug">{w.tagline}</p>
         {w.embed && (
           <a
             href={w.embed.page}
