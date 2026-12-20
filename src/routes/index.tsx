@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CourseLayout, NewTab } from "@/components/course-shell";
 import { LatePolicy } from "@/components/late-policy";
-import { WinnersReel } from "@/components/winners-reel";
 import { lecture } from "@/lib/lectures";
 import { listProjects } from "@/lib/published";
 
@@ -58,49 +57,24 @@ function Index() {
     <CourseLayout>
       <main id="main" tabIndex={-1} className="focus:outline-none">
         {/* Hero */}
-        <section id="overview" aria-labelledby="overview-heading" className="border-b-2 border-ink bg-ink text-on-dark">
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 py-10 lg:grid-cols-[1fr_22rem] lg:items-center">
-            <div>
-              <p className="inline-block border-2 border-on-dark bg-gold px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink">
-                Autumn 2026 · UW CSE 490 A2 · 2 credits
-              </p>
-              <h1 id="overview-heading" className="mt-6 font-display text-6xl font-bold uppercase tracking-tighter sm:text-8xl">
-                Vibe <span className="text-gold">Coding</span>
-              </h1>
-              <p className="mt-6 text-lg font-medium leading-relaxed">
-                Learn the latest AI-based tools for software development — by
-                building. Ten Thursdays, ten builds: from a single prompt to a
-                shipped app. The goal: build your own Claude Code — a coding
-                agent with a harness, tools, and guardrails you understand.
-              </p>
-              <p className="mt-4 font-mono text-sm text-on-dark/70">
-                Thursdays 10:00–11:20 · Savery 260 · Steve Seitz
-              </p>
-            </div>
-
-            {/* The final project winners: the way in to /winners */}
-            <aside
-              aria-labelledby="winners-callout-heading"
-              className="border-2 border-on-dark bg-gold p-6 text-ink shadow-[8px_8px_0_0_var(--on-dark)] lg:-rotate-2"
-            >
-              <p className="font-mono text-xs font-bold uppercase tracking-widest">
-                Final project · Featured
-              </p>
-              <h2 id="winners-callout-heading" className="mt-3 font-display text-4xl font-bold uppercase leading-none tracking-tighter sm:text-5xl">
-                The winners are in
-              </h2>
-              <p className="mt-4 font-medium leading-snug">
-                The featured final projects of the quarter, each with its demo video.
-              </p>
-              <Link
-                to="/winners"
-                className="mt-5 inline-block border-2 border-ink bg-ink px-4 py-2.5 font-mono text-sm font-bold uppercase tracking-widest text-on-dark shadow-hard-sm transition-transform hover:-translate-y-0.5"
-              >
-                Watch the winners<span aria-hidden="true"> →</span>
-              </Link>
-            </aside>
+        <section id="overview" aria-labelledby="overview-heading" className="border-b-2 border-ink">
+          <div className="mx-auto max-w-6xl px-6 py-8">
+            <p className="inline-block border-2 border-ink bg-gold px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-ink shadow-hard-sm">
+              Autumn 2026 · UW CSE 490 A2 · 2 credits
+            </p>
+            <h1 id="overview-heading" className="mt-6 font-display text-5xl font-bold uppercase tracking-tighter sm:text-7xl">
+              Vibe <span className="text-primary">Coding</span>
+            </h1>
+            <p className="mt-6 text-lg font-medium leading-relaxed">
+              Learn the latest AI-based tools for software development — by
+              building. Ten Thursdays, ten builds: from a single prompt to a
+              shipped app. The goal: build your own Claude Code — a coding
+              agent with a harness, tools, and guardrails you understand.
+            </p>
+            <p className="mt-4 font-mono text-sm text-muted-foreground">
+              Thursdays 10:00–11:20 · Savery 260 · Steve Seitz
+            </p>
           </div>
-          <WinnersReel />
         </section>
 
         {/* This week */}
@@ -130,20 +104,34 @@ function Index() {
                   <NewTab />
                 </a>
               </article>
-              <article className="border-2 border-ink bg-card p-6 shadow-hard">
-                <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
-                  Project 10 · Proposal due Dec 1
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight">
-                  Vibe Coding Final Project
-                </h3>
+              <article className="border-2 border-ink bg-card shadow-hard">
+                {/* The final project winners: the banner is the way in to /winners */}
                 <Link
-                  to="/projects/$"
-                  params={{ _splat: "P10" }}
-                  className="mt-4 inline-block border-2 border-ink bg-gold px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+                  to="/winners"
+                  className="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b-2 border-ink bg-gold px-6 py-3 text-ink"
                 >
-                  Handout
+                  <span className="font-display text-xl font-bold uppercase tracking-tight">
+                    The winners are in
+                  </span>
+                  <span className="font-mono text-xs font-bold uppercase tracking-widest underline decoration-2 underline-offset-4 group-hover:no-underline">
+                    Watch the videos<span aria-hidden="true"> →</span>
+                  </span>
                 </Link>
+                <div className="p-6">
+                  <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
+                    Project 10 · Proposal due Dec 1
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight">
+                    Vibe Coding Final Project
+                  </h3>
+                  <Link
+                    to="/projects/$"
+                    params={{ _splat: "P10" }}
+                    className="mt-4 inline-block border-2 border-ink bg-gold px-3 py-1.5 font-mono text-xs font-bold uppercase tracking-widest text-ink shadow-hard-sm transition-transform hover:-translate-y-0.5"
+                  >
+                    Handout
+                  </Link>
+                </div>
               </article>
             </div>
           </div>
